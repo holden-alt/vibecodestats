@@ -24,7 +24,8 @@ concurrency:
 
 jobs:
   refresh:
-    runs-on: ubuntu-latest
+    # Playwright 1.60.0 in the lockfile has Chromium dependencies for 24.04.
+    runs-on: ubuntu-24.04
     # Capped at 5 min — the render itself takes ~10s; rest is install.
     timeout-minutes: 5
     steps:
